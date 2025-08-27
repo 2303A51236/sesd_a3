@@ -3,174 +3,268 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Case of the Missing Diamond</title>
+    <title>Code Detective: Find the Buggy Commit</title>
     <style>
         body {
-            font-family: Arial, sans-serif;
-            max-width: 800px;
+            font-family: 'Courier New', monospace;
+            max-width: 1000px;
             margin: 0 auto;
             padding: 20px;
-            background-color: #f5f5f5;
+            background-color: #1e1e1e;
+            color: #d4d4d4;
         }
         
-        .case-header {
-            background-color: #2c3e50;
+        .header {
+            background: linear-gradient(45deg, #2d3748, #4a5568);
             color: white;
             padding: 20px;
             text-align: center;
             border-radius: 8px;
+            margin-bottom: 20px;
         }
         
-        .section {
-            background-color: white;
-            margin: 20px 0;
+        .commit {
+            background-color: #2d2d2d;
+            margin: 15px 0;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #007acc;
+            position: relative;
+        }
+        
+        .commit.buggy {
+            border-left-color: #ff6b6b;
+            background-color: #3d2d2d;
+        }
+        
+        .commit-hash {
+            color: #ffd700;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        
+        .commit-author {
+            color: #90cdf4;
+            margin: 5px 0;
+        }
+        
+        .commit-message {
+            color: #68d391;
+            margin: 8px 0;
+            font-size: 16px;
+        }
+        
+        .code-diff {
+            background-color: #0d1117;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+            border: 1px solid #30363d;
+        }
+        
+        .added {
+            color: #56d364;
+            background-color: rgba(46, 160, 67, 0.15);
+        }
+        
+        .removed {
+            color: #f85149;
+            background-color: rgba(248, 81, 73, 0.15);
+        }
+        
+        .line-number {
+            color: #7d8590;
+            margin-right: 10px;
+            user-select: none;
+        }
+        
+        .investigation {
+            background-color: #2d4a22;
             padding: 20px;
             border-radius: 8px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            margin: 20px 0;
+            border-left: 4px solid #68d391;
         }
         
-        .suspect {
-            border-left: 4px solid #e74c3c;
-            margin: 10px 0;
-            padding: 15px;
-            background-color: #fdf2f2;
-        }
-        
-        .clue {
-            border-left: 4px solid #3498db;
-            margin: 10px 0;
-            padding: 15px;
-            background-color: #f0f8ff;
+        .bug-report {
+            background-color: #4a1f1f;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #ff6b6b;
         }
         
         .solution {
-            border-left: 4px solid #27ae60;
-            margin: 10px 0;
+            background-color: #1f2937;
             padding: 20px;
-            background-color: #f0fff0;
+            border-radius: 8px;
+            border-left: 4px solid #ffd700;
+            margin: 20px 0;
         }
         
-        .evidence-list {
-            list-style-type: none;
-            padding-left: 0;
-        }
-        
-        .evidence-list li {
-            margin: 8px 0;
-            padding: 5px 10px;
-            background-color: #fff3cd;
-            border-left: 3px solid #ffc107;
+        .terminal {
+            background-color: #000;
+            color: #00ff00;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
         }
     </style>
 </head>
 <body>
-    <div class="case-header">
-        <h1>🔍 Detective Case File</h1>
-        <h2>The Case of the Missing Diamond</h2>
-        <p><strong>Date:</strong> August 27, 2025 | <strong>Detective:</strong> Inspector Holmes</p>
+    <div class="header">
+        <h1>🔍 Code Detective Case File</h1>
+        <h2>Mission: Find the Buggy Commit</h2>
+        <p><strong>Repository:</strong> user-login-system | <strong>Issue:</strong> Critical login failure</p>
     </div>
 
-    <div class="section">
-        <h2>📋 Case Summary</h2>
-        <p>The famous "Star of Mumbai" diamond worth $2 million was stolen from the Metropolitan Museum during last night's charity gala. Security cameras were mysteriously disabled between 8:30 PM and 9:15 PM.</p>
-    </div>
-
-    <div class="section">
-        <h2>🎭 Suspects</h2>
+    <div class="bug-report">
+        <h2>🐛 Bug Report #2025-001</h2>
+        <p><strong>Issue:</strong> Users cannot log in to the system after yesterday's deployment</p>
+        <p><strong>Error:</strong> "Cannot read property 'password' of undefined"</p>
+        <p><strong>Affected:</strong> 100% of users</p>
+        <p><strong>Priority:</strong> CRITICAL 🔥</p>
         
-        <div class="suspect">
-            <h3>Sarah Mitchell - Museum Curator</h3>
-            <p><strong>Motive:</strong> Financial difficulties, recently divorced</p>
-            <p><strong>Opportunity:</strong> Has master key access to all exhibits</p>
-            <p><strong>Alibi:</strong> Claims she was giving tours during the incident</p>
-        </div>
-
-        <div class="suspect">
-            <h3>James Rivera - Security Guard</h3>
-            <p><strong>Motive:</strong> Recently passed over for promotion</p>
-            <p><strong>Opportunity:</strong> On duty during the theft, knows security system</p>
-            <p><strong>Alibi:</strong> Says he was patrolling the east wing</p>
-        </div>
-
-        <div class="suspect">
-            <h3>Dr. Emily Chen - Visiting Gemologist</h3>
-            <p><strong>Motive:</strong> Professional jealousy, wanted to study the diamond</p>
-            <p><strong>Opportunity:</strong> Had special access for evaluation</p>
-            <p><strong>Alibi:</strong> Claims she left before the theft occurred</p>
+        <div class="terminal">
+$ git log --oneline -10<br>
+Showing recent commits... One of these broke production!
         </div>
     </div>
 
-    <div class="section">
-        <h2>🔍 Evidence & Clues</h2>
+    <div class="commit">
+        <div class="commit-hash">commit a1b2c3d</div>
+        <div class="commit-author">Author: john.doe@company.com</div>
+        <div class="commit-message">feat: Update README with new deployment instructions</div>
+        <p><strong>Files changed:</strong> README.md</p>
         
-        <div class="clue">
-            <h4>Clue #1: Security Footage Gap</h4>
-            <p>Cameras were disabled using an admin code that only 3 people knew. The system shows the code was entered at exactly 8:32 PM.</p>
-        </div>
-
-        <div class="clue">
-            <h4>Clue #2: Fingerprints on Display Case</h4>
-            <p>Fresh fingerprints found on the diamond's display case belong to Sarah Mitchell, but this could be from routine cleaning.</p>
-        </div>
-
-        <div class="clue">
-            <h4>Clue #3: Keycard Logs</h4>
-            <p>James Rivera's keycard was used to access the diamond room at 8:45 PM, but he claims he never entered that room.</p>
-        </div>
-
-        <div class="clue">
-            <h4>Clue #4: Witness Testimony</h4>
-            <p>A guest saw Dr. Chen near the security office at 8:30 PM, despite her claiming she had already left the building.</p>
-        </div>
-
-        <div class="clue">
-            <h4>Clue #5: Missing Tools</h4>
-            <p>Specialized diamond cutting tools are missing from Dr. Chen's equipment case, discovered during the investigation.</p>
+        <div class="code-diff">
+            <div><span class="line-number">1</span><span class="removed">- # User Login System v1.0</span></div>
+            <div><span class="line-number">2</span><span class="added">+ # User Login System v2.0 - Now with better docs!</span></div>
+            <div><span class="line-number">3</span>  ## Installation</div>
         </div>
     </div>
 
-    <div class="section">
-        <h2>📝 Investigation Notes</h2>
-        <ul class="evidence-list">
-            <li>Diamond was removed with precision - suggests professional knowledge</li>
-            <li>No signs of forced entry or violence</li>
-            <li>Theft occurred during busy gala when many people were present</li>
-            <li>Security system was professionally disabled, not damaged</li>
-            <li>No unusual financial activity detected in any suspect's accounts yet</li>
+    <div class="commit">
+        <div class="commit-hash">commit e4f5g6h</div>
+        <div class="commit-author">Author: sarah.dev@company.com</div>
+        <div class="commit-message">style: Fix indentation in CSS files</div>
+        <p><strong>Files changed:</strong> styles.css, login.css</p>
+        
+        <div class="code-diff">
+            <div><span class="line-number">15</span><span class="removed">-    margin: 10px;</span></div>
+            <div><span class="line-number">16</span><span class="added">+  margin: 10px;</span></div>
+            <div><span class="line-number">17</span><span class="removed">-    padding: 5px;</span></div>
+            <div><span class="line-number">18</span><span class="added">+  padding: 5px;</span></div>
+        </div>
+    </div>
+
+    <div class="commit buggy">
+        <div class="commit-hash">commit i7j8k9l</div>
+        <div class="commit-author">Author: mike.intern@company.com</div>
+        <div class="commit-message">fix: Clean up login validation function</div>
+        <p><strong>Files changed:</strong> auth.js</p>
+        <p><strong>⚠️ SUSPICIOUS:</strong> This commit touches authentication logic!</p>
+        
+        <div class="code-diff">
+            <div><span class="line-number">23</span>  function validateLogin(userData) {</div>
+            <div><span class="line-number">24</span><span class="removed">-   if (userData && userData.username && userData.password) {</span></div>
+            <div><span class="line-number">25</span><span class="added">+   if (userData.username && userData.password) {</span></div>
+            <div><span class="line-number">26</span>      return authenticateUser(userData);</div>
+            <div><span class="line-number">27</span>    }</div>
+            <div><span class="line-number">28</span>    return { error: 'Invalid credentials' };</div>
+        </div>
+    </div>
+
+    <div class="commit">
+        <div class="commit-hash">commit m1n2o3p</div>
+        <div class="commit-author">Author: lisa.senior@company.com</div>
+        <div class="commit-message">chore: Update package.json dependencies</div>
+        <p><strong>Files changed:</strong> package.json</p>
+        
+        <div class="code-diff">
+            <div><span class="line-number">12</span><span class="removed">-   "express": "^4.18.0",</span></div>
+            <div><span class="line-number">13</span><span class="added">+   "express": "^4.18.2",</span></div>
+            <div><span class="line-number">14</span><span class="removed">-   "bcrypt": "^5.0.1"</span></div>
+            <div><span class="line-number">15</span><span class="added">+   "bcrypt": "^5.1.0"</span></div>
+        </div>
+    </div>
+
+    <div class="commit">
+        <div class="commit-hash">commit q4r5s6t</div>
+        <div class="commit-author">Author: alex.frontend@company.com</div>
+        <div class="commit-message">feat: Add loading spinner to login form</div>
+        <p><strong>Files changed:</strong> login.html, login.js</p>
+        
+        <div class="code-diff">
+            <div><span class="line-number">45</span><span class="added">+ &lt;div class="spinner" id="loadingSpinner"&gt;&lt;/div&gt;</span></div>
+            <div><span class="line-number">46</span>  &lt;button type="submit"&gt;Login&lt;/button&gt;</div>
+            <div><span class="line-number">67</span><span class="added">+ document.getElementById('loadingSpinner').style.display = 'block';</span></div>
+        </div>
+    </div>
+
+    <div class="investigation">
+        <h2>🔍 Detective Analysis</h2>
+        <h3>Evidence Gathered:</h3>
+        <ul>
+            <li><strong>Error Message:</strong> "Cannot read property 'password' of undefined"</li>
+            <li><strong>Timing:</strong> Bug appeared after yesterday's deployment</li>
+            <li><strong>Scope:</strong> Affects all users trying to log in</li>
+            <li><strong>Critical Clue:</strong> Error suggests `userData` object is undefined when accessing `userData.password`</li>
+        </ul>
+        
+        <h3>Commit Analysis:</h3>
+        <ul>
+            <li>✅ <strong>a1b2c3d:</strong> README changes - unlikely to cause runtime errors</li>
+            <li>✅ <strong>e4f5g6h:</strong> CSS formatting - cosmetic changes only</li>
+            <li>🔴 <strong>i7j8k9l:</strong> Modified login validation logic - PRIME SUSPECT!</li>
+            <li>✅ <strong>m1n2o3p:</strong> Dependency updates - minor versions, unlikely culprit</li>
+            <li>✅ <strong>q4r5s6t:</strong> Frontend spinner - doesn't touch validation logic</li>
         </ul>
     </div>
 
-    <div class="section">
-        <div class="solution">
-            <h2>⚖️ Solution: Case Closed</h2>
-            <h3>The Culprit: Dr. Emily Chen</h3>
-            
-            <p><strong>How it happened:</strong></p>
-            <ol>
-                <li>Dr. Chen obtained James Rivera's security code by observing him enter it earlier during her "official" visit</li>
-                <li>She used Rivera's keycard (stolen during a distraction) to disable cameras and access the diamond room</li>
-                <li>Using her specialized tools and gemological expertise, she carefully extracted the diamond</li>
-                <li>She planted evidence to implicate the other suspects while covering her tracks</li>
-            </ol>
-            
-            <p><strong>Key Evidence:</strong></p>
-            <ul>
-                <li>Her presence near security office contradicted her alibi</li>
-                <li>Missing specialized tools from her kit</li>
-                <li>Professional execution requiring gemological knowledge</li>
-                <li>Access to Rivera's credentials through previous interactions</li>
-            </ul>
-            
-            <p><strong>Outcome:</strong> Dr. Chen was arrested and the diamond was recovered from her hotel room safe. She confessed to planning the theft to fund her failing research project.</p>
+    <div class="solution">
+        <h2>🎯 Case Solved: The Culprit Found!</h2>
+        <h3>Guilty Commit: <code>i7j8k9l</code></h3>
+        
+        <p><strong>The Bug:</strong></p>
+        <div class="code-diff">
+            <div><span class="line-number">24</span><span class="removed">- if (userData && userData.username && userData.password) {</span></div>
+            <div><span class="line-number">25</span><span class="added">+ if (userData.username && userData.password) {</span></div>
         </div>
+        
+        <p><strong>What Went Wrong:</strong></p>
+        <ul>
+            <li>The intern removed the <code>userData &&</code> null check</li>
+            <li>Now when <code>userData</code> is <code>undefined</code> or <code>null</code>, the code tries to access <code>userData.username</code></li>
+            <li>This throws "Cannot read property 'username' of undefined" error</li>
+            <li>The function crashes before it can return a proper error message</li>
+        </ul>
+        
+        <p><strong>The Fix:</strong></p>
+        <div class="terminal">
+$ git revert i7j8k9l<br>
+$ git push origin main<br>
+<br>
+✅ Bug fixed! Login system restored.
+        </div>
+        
+        <p><strong>Lesson Learned:</strong> Always null-check objects before accessing their properties, especially in validation functions!</p>
     </div>
 
-    <div class="section">
-        <h2>📞 Case Status</h2>
-        <p><strong>Status:</strong> <span style="color: #27ae60; font-weight: bold;">SOLVED ✓</span></p>
-        <p><strong>Evidence Secured:</strong> Yes</p>
-        <p><strong>Suspect in Custody:</strong> Yes</p>
-        <p><strong>Case File Number:</strong> 2025-08-MD-001</p>
+    <div class="investigation">
+        <h2>📋 Case Summary</h2>
+        <p><strong>Root Cause:</strong> Removed null check in authentication validation</p>
+        <p><strong>Impact:</strong> Complete login system failure</p>
+        <p><strong>Resolution:</strong> Reverted the problematic commit</p>
+        <p><strong>Prevention:</strong> Add unit tests for edge cases and improve code review process</p>
+        
+        <div class="terminal">
+Case Status: CLOSED ✅<br>
+Time to Resolution: 2 hours<br>
+Commits Investigated: 5<br>
+Bug Severity: Critical
+        </div>
     </div>
 </body>
 </html>
